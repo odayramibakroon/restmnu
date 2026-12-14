@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: vercel-production
+  group: restmnu-production
   cancel-in-progress: true
 
 jobs:
@@ -18,6 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
+      - name: Check Vercel token
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Missing GitHub Actions secret VERCEL_TOKEN. Add a Vercel access token in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -28,7 +37,7 @@ jobs:
           cache: true
 
       - name: Resolve Flutter dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
@@ -37,19 +46,19 @@ jobs:
         run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_ORG_ID: team_NrNXOulFw3sRpFcrFS3YAxrO
+          VERCEL_PROJECT_ID: prj_UddKa7ZpQUfGSKYH2m971vQcsOij
 
-      - name: Build for Vercel
+      - name: Build Flutter web with Vercel
         run: vercel build --prod --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_ORG_ID: team_NrNXOulFw3sRpFcrFS3YAxrO
+          VERCEL_PROJECT_ID: prj_UddKa7ZpQUfGSKYH2m971vQcsOij
 
       - name: Deploy prebuilt output to production
         run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_ORG_ID: team_NrNXOulFw3sRpFcrFS3YAxrO
+          VERCEL_PROJECT_ID: prj_UddKa7ZpQUfGSKYH2m971vQcsOij
