@@ -57,9 +57,9 @@
     #app-loader-stack {
       position: relative;
       width: min(34vw, 220px);
-      aspect-ratio: 1672 / 941;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       transform-origin: center;
     }
 
@@ -69,30 +69,11 @@
       filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.54));
     }
 
-    #app-loader-orbit {
-      position: absolute;
-      left: 2%;
-      top: 1.5%;
-      width: 42%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      border-top-color: #ffffff;
-      border-right-color: #4fc3ff;
-      animation: app-loader-spin 1.2s linear infinite;
-      box-shadow: 0 0 24px rgba(79, 195, 255, 0.18);
-    }
-
-    #app-loader-orbit::after {
-      content: "";
-      position: absolute;
-      right: 9%;
-      top: 9%;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #f8fbff;
-      box-shadow: 0 0 18px rgba(79, 195, 255, 0.9);
+    #app-loader-version {
+      margin-top: 12px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.08em;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -114,18 +95,13 @@
       pointer-events: none;
     }
 
-    @keyframes app-loader-spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
   </style>
 </head>
 <body>
   <div id="app-loader" aria-hidden="true">
     <div id="app-loader-stack">
       <img id="app-loader-logo" src="icons/orb-code-logo.png" alt="">
-      <div id="app-loader-orbit"></div>
+      <div id="app-loader-version">v1.0.0</div>
     </div>
   </div>
   <script>
